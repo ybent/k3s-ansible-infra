@@ -8,6 +8,7 @@ base_packages:
   - unattended-upgrades
   - ca-certificates
   - wget
+  - python3-debian # needed for deb822_repository module to work
 
 # ssh settings
 ssh_port: 22
