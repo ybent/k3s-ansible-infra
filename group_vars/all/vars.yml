@@ -14,3 +14,6 @@ base_packages:
 ssh_port: 22
 ssh_permit_root_login: "no"
 ssh_password_authentication: "no"
+
+# tailscale settings
+tailscale_auth_key: "{{ vault_tailscale_auth_key }}"
