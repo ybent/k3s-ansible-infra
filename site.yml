@@ -1,4 +1,6 @@
 - name: set server hostname
   hosts: master-node
   become: true 
-  roles: [common]
+  roles: 
+    - common
+    - docker
