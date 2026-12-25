@@ -1,7 +1,4 @@
 - name: set server hostname
   hosts: master-node
   become: true 
-  tasks:
-  - name: set hostname
-    ansible.builtin.hostname:
-      name: m75q-node1
+  roles: [common]

@@ -1,0 +1,15 @@
+timezone: Europe/Brussels
+
+# base packages
+base_packages:
+  - ufw
+  - git
+  - curl
+  - unattended-upgrades
+  - ca-certificates
+  - wget
+
+# ssh settings
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
