@@ -1,8 +1,14 @@
-- name: set server hostname
-  hosts: master-node
-  become: true 
-  roles: 
+---
+- name: Configure base settings on all servers
+  hosts: all
+  become: true
+  roles:
     - common
     - docker
     - tailscale
+
+- name: Configure k3s on master node
+  hosts: k3s_servers
+  become: true
+  roles:
     - k3s
