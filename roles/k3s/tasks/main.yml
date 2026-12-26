@@ -5,7 +5,7 @@
     rule: allow
     proto: tcp
 
-- name: Allow k3s pod cidr in ufw  # By default we disallow all incoming traffic, so we need to enable traffic from the pod cidr and service cidr
+- name: Allow k3s pod cidr in ufw  # Enable traffic from the pod cidr and service cidr
   community.general.ufw:
     rule: allow
     src: "{{ item }}"
@@ -44,7 +44,7 @@
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
     mode: '0600'
-    
+
 # This is needed to be able to run kubectl as our ansible playbook installs it as a symlink
 - name: Set KUBECONFIG environment variable for the master node user
   ansible.builtin.lineinfile:

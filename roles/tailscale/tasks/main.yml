@@ -37,4 +37,3 @@
   when: tailscale_status.rc != 0
   changed_when: true  # This task will always report changed (fixes pipeline false positive failures)
   no_log: true  # ALWAYS HIDE SENSITIVE INFORMATION LIKE AUTH KEYS IN LOGS
-  
