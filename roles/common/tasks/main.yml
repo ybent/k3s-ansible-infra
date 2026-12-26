@@ -5,41 +5,41 @@
 # - ufw firewall configuration
 # - SSH configuration
 
-- name: set timezone
+- name: Set timezone
   community.general.timezone:
     name: "{{ timezone }}"
 
-- name: update apt cache
+- name: Update apt cache
   ansible.builtin.apt:
     update_cache: true
-    cache_valid_time: 3600 # dont update the cache if it was updated in the last hour
+    cache_valid_time: 3600  # Dont update the cache if it was updated in the last hour
 
-- name: install base packages
+- name: Install base packages
   ansible.builtin.apt:
     name: "{{ base_packages }}"
     state: present
 
-- name: allow SSH port # Will fail when performing a dry run because ufw is not installed yet (ignore this error)
+- name: Allow SSH port  # Will fail when performing a dry run because ufw is not installed yet (ignore this error)
   community.general.ufw:
     rule: allow
     port: "{{ ssh_port }}"
     proto: tcp
 
-- name: enable ufw firewall 
+- name: Enable ufw firewall
   community.general.ufw:
     state: enabled
     policy: deny
     direction: incoming
 
-- name: configure SSH port
+- name: Configure SSH port
   ansible.builtin.copy:
     owner: root
     group: root
-    mode: '0644' 
+    mode: '0644'
     dest: /etc/ssh/sshd_config.d/99-hardening.conf
     content: |
       Port {{ ssh_port }}
       PermitRootLogin {{ ssh_permit_root_login }}
       PasswordAuthentication {{ ssh_password_authentication }}
-    validate: /usr/sbin/sshd -t -f %s # safety net to check if the configuration is valid before applying it so we don't lock ourselves out of the server
-  notify: Restart ssh service # only runs if the tasks reports changed.
+    validate: /usr/sbin/sshd -t -f %s  # Safety net to not lock ourself out by validating before applying
+  notify: Restart ssh service  # Only runs if the tasks reports changed.

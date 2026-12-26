@@ -1,6 +1,7 @@
+---
 timezone: Europe/Brussels
 
-# base packages
+# Base packages
 base_packages:
   - ufw
   - git
@@ -8,12 +9,12 @@ base_packages:
   - unattended-upgrades
   - ca-certificates
   - wget
-  - python3-debian # needed for deb822_repository module to work
+  - python3-debian  # Needed for deb822_repository module to work
 
-# ssh settings
+# SSH settings
 ssh_port: 22
 ssh_permit_root_login: "no"
 ssh_password_authentication: "no"
 
-# tailscale settings
+# Tailscale settings
 tailscale_auth_key: "{{ vault_tailscale_auth_key }}"

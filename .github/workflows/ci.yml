@@ -1,0 +1,42 @@
+---
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Ansible, ansible-lint, and yamllint
+        run: |
+          pip install ansible==14.7.0  ansible-lint  yamllint
+      - name: Check yamlint.
+        run: yamllint .
+      - name: dummy vault
+        run: echo "fake vault" > .vault_pass
+      - name: Check ansible-lint
+        run: ansible-lint
+      - name: Check ansible-playbook
+        run: ansible-playbook site.yml --syntax-check
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check for leaked secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
