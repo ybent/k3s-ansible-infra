@@ -5,30 +5,30 @@
     rule: allow
     proto: tcp
 
-- name: allow k3s pod cidr in ufw # by default we disallow all incoming traffic, so we need to enable traffic from the pod cidr and service cidr
+- name: Allow k3s pod cidr in ufw  # By default we disallow all incoming traffic, so we need to enable traffic from the pod cidr and service cidr
   community.general.ufw:
     rule: allow
     src: "{{ item }}"
   loop: ["{{ k3s_pod_cidr }}", "{{ k3s_service_cidr }}"]
 
-- name: install k3s script
+- name: Install k3s script
   ansible.builtin.get_url:
     url: https://get.k3s.io
     dest: /tmp/k3s_install.sh
     mode: '0755'
 
-- name: run k3s install script
+- name: Run k3s install script
   ansible.builtin.command: /tmp/k3s_install.sh
   args:
-    creates: /usr/local/bin/k3s # don't run the script if k3s is already installed
+    creates: /usr/local/bin/k3s  # Don't run the script if k3s is already installed
 
-- name: ensure k3s service is enabled and running
+- name: Ensure k3s service is enabled and running
   ansible.builtin.systemd:
     name: k3s
     state: started
     enabled: true
 
-- name: create .kube directory for our master node user
+- name: Create .kube directory for our master node user
   ansible.builtin.file:
     path: /home/{{ ansible_user }}/.kube
     state: directory
@@ -36,7 +36,7 @@
     group: "{{ ansible_user }}"
     mode: '0700'
 
-- name: copy kubeconfig to the master node user home directory
+- name: Copy kubeconfig to the master node user home directory
   ansible.builtin.copy:
     src: /etc/rancher/k3s/k3s.yaml
     dest: /home/{{ ansible_user }}/.kube/config
@@ -45,7 +45,7 @@
     group: "{{ ansible_user }}"
     mode: '0600'
 
-- name: set KUBECONFIG environment variable for the master node user # This is needed to be able to run kubectl as our ansible playbook installs it as a symlink
+- name: Set KUBECONFIG environment variable for the master node user  # This is needed to be able to run kubectl as our ansible playbook installs it as a symlink
   ansible.builtin.lineinfile:
     path: /home/{{ ansible_user }}/.bashrc
     line: 'export KUBECONFIG=/home/{{ ansible_user }}/.kube/config'
