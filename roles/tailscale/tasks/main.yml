@@ -35,5 +35,6 @@
 - name: Authenticate Tailscale if not already authenticated
   ansible.builtin.command: tailscale up --authkey {{ tailscale_auth_key }}
   when: tailscale_status.rc != 0
+  changed_when: true  # This task will always report changed (fixes pipeline false positive failures)
   no_log: true  # ALWAYS HIDE SENSITIVE INFORMATION LIKE AUTH KEYS IN LOGS
-  changed_when: true  # this task will always report changed when it runs, as it is performing an action to authenticate Tailscale (fixes pipeline false positive failures)
+  

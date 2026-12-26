@@ -41,5 +41,5 @@
       Port {{ ssh_port }}
       PermitRootLogin {{ ssh_permit_root_login }}
       PasswordAuthentication {{ ssh_password_authentication }}
-    validate: /usr/sbin/sshd -t -f %s  # Safety net to check if the configuration is valid before applying it so we don't lock ourselves out of the server
+    validate: /usr/sbin/sshd -t -f %s  # Safety net to not lock ourself out by validating before applying
   notify: Restart ssh service  # Only runs if the tasks reports changed.

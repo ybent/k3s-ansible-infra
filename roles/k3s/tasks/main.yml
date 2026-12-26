@@ -44,8 +44,9 @@
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
     mode: '0600'
-
-- name: Set KUBECONFIG environment variable for the master node user  # This is needed to be able to run kubectl as our ansible playbook installs it as a symlink
+    
+# This is needed to be able to run kubectl as our ansible playbook installs it as a symlink
+- name: Set KUBECONFIG environment variable for the master node user
   ansible.builtin.lineinfile:
     path: /home/{{ ansible_user }}/.bashrc
     line: 'export KUBECONFIG=/home/{{ ansible_user }}/.kube/config'
