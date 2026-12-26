@@ -7,5 +7,5 @@ rules:
   line-length:
     max: 140
     level: warning
-  truthy: 
+  truthy:
     check-keys: false

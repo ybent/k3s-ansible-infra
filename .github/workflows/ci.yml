@@ -1,3 +1,4 @@
+---
 name: CI
 
 on:
@@ -23,10 +24,10 @@ jobs:
       - name: Check yamlint.
         run: yamllint .
       - name: dummy vault
-        run: echo "fake vault" > .vault_pass 
+        run: echo "fake vault" > .vault_pass
       - name: Check ansible-lint
-        run: ansible-lint 
-      - name: Check ansible-playbook 
+        run: ansible-lint
+      - name: Check ansible-playbook
         run: ansible-playbook site.yml --syntax-check
 
   secrets:
@@ -37,5 +38,5 @@ jobs:
           fetch-depth: 0
       - name: Check for leaked secrets
         uses: gitleaks/gitleaks-action@v2
-        env: 
+        env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

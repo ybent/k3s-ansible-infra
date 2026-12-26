@@ -25,7 +25,7 @@
     port: "{{ ssh_port }}"
     proto: tcp
 
-- name: enable ufw firewall 
+- name: enable ufw firewall
   community.general.ufw:
     state: enabled
     policy: deny
@@ -35,7 +35,7 @@
   ansible.builtin.copy:
     owner: root
     group: root
-    mode: '0644' 
+    mode: '0644'
     dest: /etc/ssh/sshd_config.d/99-hardening.conf
     content: |
       Port {{ ssh_port }}
